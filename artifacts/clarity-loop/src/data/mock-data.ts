@@ -1,4 +1,23 @@
-export const stories = [
+export interface YouTubeLink {
+  title: string;
+  searchQuery: string;  // used to generate YouTube search URL
+  videoId?: string;     // optional real video ID for direct embed
+}
+
+export interface Story {
+  id: number;
+  title: string;
+  subject: string;
+  readTime: string;
+  story: string;
+  concept: string;
+  keyPoints: string[];
+  questions: { q: string; a: string }[];
+  quiz: { question: string; options: string[]; answer: number }[];
+  youtubeLinks: YouTubeLink[];
+}
+
+export const stories: Story[] = [
   {
     id: 1,
     title: "The Car Race and Velocity",
@@ -22,6 +41,10 @@ export const stories = [
       { question: "Velocity is different from speed because velocity includes:", options: ["Mass", "Direction", "Time", "Weight"], answer: 1 },
       { question: "A car going 60 km/h north has the same velocity as a car going:", options: ["60 km/h east", "60 km/h north", "60 km/h south", "60 km/h west"], answer: 1 },
       { question: "Which is a vector quantity?", options: ["Speed", "Distance", "Velocity", "Temperature"], answer: 2 }
+    ],
+    youtubeLinks: [
+      { title: "Velocity vs Speed Explained", searchQuery: "velocity vs speed physics vector scalar explained" },
+      { title: "Intro to Vectors & Scalars", searchQuery: "introduction vectors scalars physics khan academy" }
     ]
   },
   {
@@ -47,6 +70,10 @@ export const stories = [
       { question: "F = ma represents Newton's:", options: ["First Law", "Second Law", "Third Law", "Fourth Law"], answer: 1 },
       { question: "Inertia is described by Newton's:", options: ["First Law", "Second Law", "Third Law", "Law of Gravity"], answer: 0 },
       { question: "A rocket propels forward because of:", options: ["First Law", "Second Law", "Third Law", "Gravity"], answer: 2 }
+    ],
+    youtubeLinks: [
+      { title: "Newton's Three Laws of Motion", searchQuery: "Newton three laws of motion physics explained" },
+      { title: "Inertia and F=ma Explained", searchQuery: "Newton second law F=ma inertia explained simply" }
     ]
   },
   {
@@ -72,6 +99,10 @@ export const stories = [
       { question: "What does complete combustion produce?", options: ["CO and soot", "CO2 and H2O", "Only heat", "Oxygen"], answer: 1 },
       { question: "The fire triangle includes fuel, oxygen, and:", options: ["Water", "Heat", "Carbon", "Light"], answer: 1 },
       { question: "Combustion is an example of:", options: ["Endothermic reaction", "Exothermic reaction", "Neutralization", "Decomposition"], answer: 1 }
+    ],
+    youtubeLinks: [
+      { title: "Combustion Reactions Explained", searchQuery: "combustion reaction chemistry complete incomplete explained" },
+      { title: "The Fire Triangle", searchQuery: "fire triangle combustion chemistry fuel oxygen heat" }
     ]
   },
   {
@@ -97,6 +128,10 @@ export const stories = [
       { question: "Photosynthesis occurs in:", options: ["Mitochondria", "Nucleus", "Chloroplasts", "Ribosomes"], answer: 2 },
       { question: "Oxygen in photosynthesis is produced from:", options: ["CO2", "Water", "Glucose", "Sunlight"], answer: 1 },
       { question: "Chlorophyll is:", options: ["A product of photosynthesis", "A light-absorbing pigment", "A type of sugar", "An enzyme"], answer: 1 }
+    ],
+    youtubeLinks: [
+      { title: "Photosynthesis — Biology Explained", searchQuery: "photosynthesis biology explained chlorophyll chloroplast" },
+      { title: "How Plants Make Food", searchQuery: "how plants make food photosynthesis simple" }
     ]
   },
   {
@@ -122,6 +157,10 @@ export const stories = [
       { question: "PE = mgh. What does 'h' represent?", options: ["Heat", "Height", "Horizontal distance", "Humidity"], answer: 1 },
       { question: "At the bottom of a roller coaster, energy is mostly:", options: ["Potential", "Chemical", "Kinetic", "Nuclear"], answer: 2 },
       { question: "The Law of Conservation of Energy says energy is:", options: ["Created by motion", "Destroyed by friction", "Neither created nor destroyed", "Always kinetic"], answer: 2 }
+    ],
+    youtubeLinks: [
+      { title: "Potential & Kinetic Energy Explained", searchQuery: "potential kinetic energy conservation physics explained" },
+      { title: "Roller Coaster Physics", searchQuery: "roller coaster physics energy conservation" }
     ]
   },
   {
@@ -147,6 +186,10 @@ export const stories = [
       { question: "The atomic number equals the number of:", options: ["Neutrons", "Electrons", "Protons", "Isotopes"], answer: 2 },
       { question: "Mass number = protons + :", options: ["Electrons", "Neutrons", "Protons", "Quarks"], answer: 1 },
       { question: "Valence electrons are found in the:", options: ["Nucleus", "Inner shells", "Outermost shell", "Proton layer"], answer: 2 }
+    ],
+    youtubeLinks: [
+      { title: "Atomic Structure and the Periodic Table", searchQuery: "atomic structure periodic table protons neutrons electrons" },
+      { title: "Valence Electrons Explained", searchQuery: "valence electrons explained chemistry" }
     ]
   },
   {
@@ -172,6 +215,10 @@ export const stories = [
       { question: "Which bases are complementary in DNA?", options: ["A-G and T-C", "A-T and G-C", "A-C and G-T", "A-A and T-T"], answer: 1 },
       { question: "DNA stands for:", options: ["Deoxyribonucleic Acid", "Diribonucleic Acid", "Deoxyribose Nucleotide Arrangement", "Double Nucleic Acid"], answer: 0 },
       { question: "How many chromosomes do human cells typically contain?", options: ["23", "46", "92", "48"], answer: 1 }
+    ],
+    youtubeLinks: [
+      { title: "DNA Structure and Function", searchQuery: "DNA structure double helix genetics biology explained" },
+      { title: "What is a Gene?", searchQuery: "what is a gene DNA genetics biology" }
     ]
   },
   {
@@ -197,6 +244,10 @@ export const stories = [
       { question: "A bag has 3 red and 7 blue balls. What is P(red)?", options: ["0.3", "0.7", "3/7", "0.5"], answer: 0 },
       { question: "If P(A) = 0.4, what is P(not A)?", options: ["0.4", "0.6", "1.4", "0.04"], answer: 1 },
       { question: "For two independent events A and B, P(A and B) = ?", options: ["P(A) + P(B)", "P(A) − P(B)", "P(A) × P(B)", "P(A) / P(B)"], answer: 2 }
+    ],
+    youtubeLinks: [
+      { title: "Probability Basics Explained", searchQuery: "probability basics math explained simple" },
+      { title: "Independent vs Mutually Exclusive Events", searchQuery: "independent mutually exclusive events probability math" }
     ]
   }
 ];
@@ -229,15 +280,15 @@ export const mockTeacherData = {
     { week: "Week 5", avgScore: 68 }
   ],
   students: [
-    { name: "Rahul Sharma", score: 85, status: "good" },
-    { name: "Priya Patel", score: 72, status: "good" },
-    { name: "Amit Kumar", score: 45, status: "at-risk" },
-    { name: "Sneha Roy", score: 38, status: "at-risk" },
-    { name: "Raj Verma", score: 91, status: "good" },
-    { name: "Anita Desai", score: 55, status: "average" },
-    { name: "Vikram Singh", score: 42, status: "at-risk" },
-    { name: "Meera Joshi", score: 78, status: "good" },
-    { name: "Karan Malhotra", score: 33, status: "at-risk" },
-    { name: "Divya Nair", score: 67, status: "average" }
+    { name: "Rahul Sharma",    score: 85, status: "good"    },
+    { name: "Priya Patel",     score: 72, status: "good"    },
+    { name: "Amit Kumar",      score: 45, status: "at-risk" },
+    { name: "Sneha Roy",       score: 38, status: "at-risk" },
+    { name: "Raj Verma",       score: 91, status: "good"    },
+    { name: "Anita Desai",     score: 55, status: "average" },
+    { name: "Vikram Singh",    score: 42, status: "at-risk" },
+    { name: "Meera Joshi",     score: 78, status: "good"    },
+    { name: "Karan Malhotra",  score: 33, status: "at-risk" },
+    { name: "Divya Nair",      score: 67, status: "average" }
   ]
 };

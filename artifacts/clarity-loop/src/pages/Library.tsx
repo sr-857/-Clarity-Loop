@@ -10,12 +10,14 @@ import { useProgress } from "@/hooks/use-progress";
 import { useAuth } from "@/hooks/use-auth";
 import { DoubtChat } from "@/components/chat/DoubtChat";
 import { saveLastStory, logActivity } from "@/utils/storage";
+import { useDebounce } from "@/hooks/use-debounce";
 
 const SUBJECTS = ["All", "Physics", "Chemistry", "Biology", "Mathematics"];
 
 export default function Library() {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 280);
   const { getProgress } = useProgress();
   const { user, loading } = useAuth();
   const [, setLocation] = useLocation();
@@ -29,14 +31,15 @@ export default function Library() {
 
   if (loading || !user) return null;
 
-  // Filter by subject + search query
+  // Filter by subject + debounced search query
   const filteredStories = stories.filter(s => {
     const matchesSubject = filter === "All" || s.subject === filter;
+    const q = debouncedSearch.trim().toLowerCase();
     const matchesSearch =
-      search.trim() === "" ||
-      s.title.toLowerCase().includes(search.toLowerCase()) ||
-      s.concept.toLowerCase().includes(search.toLowerCase()) ||
-      s.subject.toLowerCase().includes(search.toLowerCase());
+      q === "" ||
+      s.title.toLowerCase().includes(q) ||
+      s.concept.toLowerCase().includes(q) ||
+      s.subject.toLowerCase().includes(q);
     return matchesSubject && matchesSearch;
   });
 

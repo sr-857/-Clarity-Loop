@@ -1,9 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme inline {
   --font-sans: 'DM Sans', sans-serif;
   --font-display: 'Outfit', sans-serif;
+  --font-story: 'Playfair Display', Georgia, serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -37,72 +38,73 @@
 }
 
 :root {
-  /* Bright, modern educational theme */
-  --background: 210 33% 98%; /* Very light blue-gray */
-  --foreground: 222 47% 11%;
-  
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-  
-  --primary: 240 80% 60%; /* Bright Indigo */
-  --primary-foreground: 210 40% 98%;
-  
-  --secondary: 270 70% 65%; /* Soft Purple */
-  --secondary-foreground: 210 40% 98%;
-  
-  --muted: 214 32% 91%;
-  --muted-foreground: 215 16% 47%;
-  
-  --accent: 190 90% 50%; /* Cyan accent */
-  --accent-foreground: 222 47% 11%;
-  
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
+  /* Warm editorial theme — amber primary, emerald secondary */
+  --background: 35 30% 98%;      /* warm cream white */
+  --foreground: 25 25% 10%;      /* warm near-black */
 
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 240 80% 60%;
-  
+  --card: 0 0% 100%;
+  --card-foreground: 25 25% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 25 25% 10%;
+
+  --primary: 35 91% 50%;         /* warm amber/orange */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 158 64% 38%;      /* emerald green */
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 35 20% 93%;           /* warm light gray */
+  --muted-foreground: 25 15% 45%;
+
+  --accent: 45 95% 52%;          /* soft gold */
+  --accent-foreground: 25 25% 10%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 35 20% 88%;
+  --input: 35 20% 88%;
+  --ring: 35 91% 50%;
+
   --radius: 1rem;
 
-  --chart-1: 240 80% 60%;
-  --chart-2: 270 70% 65%;
-  --chart-3: 190 90% 50%;
-  --chart-4: 142 70% 50%;
-  --chart-5: 35 90% 60%;
+  --chart-1: 35 91% 50%;
+  --chart-2: 158 64% 38%;
+  --chart-3: 45 95% 52%;
+  --chart-4: 200 80% 55%;
+  --chart-5: 280 60% 60%;
 }
 
 .dark {
-  --background: 222 47% 11%;
-  --foreground: 210 40% 98%;
-  
-  --card: 222 47% 13%;
-  --card-foreground: 210 40% 98%;
-  
-  --popover: 222 47% 13%;
-  --popover-foreground: 210 40% 98%;
-  
-  --primary: 240 80% 65%;
-  --primary-foreground: 222 47% 11%;
-  
-  --secondary: 270 70% 70%;
-  --secondary-foreground: 222 47% 11%;
-  
-  --muted: 217 32% 17%;
-  --muted-foreground: 215 20% 65%;
-  
-  --accent: 190 90% 55%;
-  --accent-foreground: 222 47% 11%;
-  
-  --destructive: 0 62% 30%;
-  --destructive-foreground: 210 40% 98%;
-  
-  --border: 217 32% 17%;
-  --input: 217 32% 17%;
-  --ring: 240 80% 65%;
+  /* Warm charcoal dark — not cold blue */
+  --background: 25 15% 9%;       /* warm charcoal */
+  --foreground: 35 20% 94%;      /* warm off-white */
+
+  --card: 25 15% 12%;
+  --card-foreground: 35 20% 94%;
+
+  --popover: 25 15% 12%;
+  --popover-foreground: 35 20% 94%;
+
+  --primary: 35 91% 58%;         /* slightly brighter amber in dark */
+  --primary-foreground: 25 15% 9%;
+
+  --secondary: 158 60% 48%;
+  --secondary-foreground: 25 15% 9%;
+
+  --muted: 25 12% 17%;
+  --muted-foreground: 35 12% 60%;
+
+  --accent: 45 90% 60%;
+  --accent-foreground: 25 15% 9%;
+
+  --destructive: 0 62% 40%;
+  --destructive-foreground: 35 20% 94%;
+
+  --border: 25 12% 18%;
+  --input: 25 12% 18%;
+  --ring: 35 91% 58%;
 }
 
 @layer base {
@@ -117,29 +119,64 @@
   }
 }
 
+/* ── Glass panel ─────────────────────────────────────────── */
 .glass-panel {
-  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  @apply bg-white/85 backdrop-blur-md border border-white/30 shadow-lg;
 }
-
 .dark .glass-panel {
-  @apply bg-gray-900/80 border-gray-700/40;
+  @apply bg-[hsl(25,15%,11%)]/90 border-white/8 shadow-xl;
 }
 
+/* ── Text gradient (amber → gold → emerald) ─────────────── */
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, hsl(35,91%,50%) 0%, hsl(45,95%,52%) 50%, hsl(158,64%,38%) 100%);
 }
 
-/* Custom Scrollbar for a cleaner look */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* ── Story prose font ───────────────────────────────────── */
+.font-story {
+  font-family: 'Playfair Display', Georgia, serif;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+/* ── Story drop-cap effect ──────────────────────────────── */
+.story-dropcap::first-letter {
+  float: left;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 4.5em;
+  line-height: 0.75;
+  margin-right: 0.08em;
+  margin-top: 0.05em;
+  color: hsl(var(--primary));
+  font-weight: 800;
 }
+
+/* ── Reading progress bar ───────────────────────────────── */
+.reading-progress {
+  background: linear-gradient(90deg, hsl(35,91%,50%), hsl(158,64%,38%));
+}
+
+/* ── Custom Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  @apply bg-muted-foreground/30 rounded-full;
+  @apply bg-muted-foreground/25 rounded-full;
 }
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted-foreground/50;
+  @apply bg-muted-foreground/45;
+}
+
+/* ── Skeleton shimmer animation ─────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -800px 0; }
+  100% { background-position:  800px 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted-foreground) / 0.1) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
 }
