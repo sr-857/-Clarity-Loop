@@ -1,51 +1,49 @@
-# Project Documentation for Clarity Loop
+# Clarity Loop
 
 ## Project Overview
-Clarity Loop is a project designed to enhance user experience by ...
-
-## Architecture
-The architecture of Clarity Loop consists of ...
+Clarity Loop is an educational web application designed to provide users with a comprehensive learning experience. The application aims to incorporate modern web technologies to facilitate an interactive and efficient learning platform.
 
 ## Tech Stack
-- **Frontend:** React, Redux
-- **Backend:** Node.js, Express
-- **Database:** MongoDB
+- **Frontend**:  TypeScript, React 19, Vite
+- **Backend**: Express 5
+- **Database**: PostgreSQL
+- **Package Management**: pnpm monorepo structure
 
-## Project Structure
-```
-Clarity-Loop/
-├── client/       # Frontend code
-├── server/       # Backend code
-├── docs/         # Documentation
-└── scripts/      # Scripts for automation
-```
-
-## Setup and Installation
-1. Clone the repository:  
-   `git clone https://github.com/sr-857/Clarity-Loop.git`
-2. Navigate to the server directory and install dependencies:  
-   `cd server && npm install`
-3. Navigate to the client directory and install dependencies:  
-   `cd client && npm install`
-
-## Key Features
-- **Real-time notifications**
-- **User authentication**
-- **Data analytics dashboard**
+## Installation Instructions
+To get started with the Clarity Loop project, follow these steps:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/sr-857/-Clarity-Loop.git
+   ```
+2. Navigate into the project directory:
+   ```bash
+   cd -Clarity-Loop
+   ```
+3. Install the dependencies:
+   ```bash
+   pnpm install
+   ```
+4. Setup the database and environment variables as per the instructions in the `docs` directory.
 
 ## Development Scripts
-- `npm start` - Start the application
-- `npm test` - Run tests
+Once the setup is complete, you can use the following scripts:
+- `pnpm dev`: Starts the development server.
+- `pnpm build`: Builds the application for production.
+- `pnpm test`: Runs the tests for the application.
 
-## Package Descriptions
-- **Express:** Fast, unopinionated, minimalist web framework for Node.js.
-- **Mongoose:** MongoDB object modeling designed to work in an asynchronous environment.
+## Features Overview
+- User authentication and authorization
+- Dynamic content loading
+- Interactive UI with responsive design
+- Real-time updates and notifications
+- Comprehensive admin panel for data management
 
 ## Contribution Guidelines
-We welcome contributions! Please follow these guidelines:  
-1. Fork the repository.
-2. Create a feature branch.
-3. Submit a pull request.
-4. Ensure your code adheres to the project's coding standards.
+We welcome contributions to the Clarity Loop project! To contribute:
+- Fork the repository.
+- Create your feature branch (`git checkout -b feature/YourFeature`).
+- Commit your changes (`git commit -m 'Add some feature'`).
+- Push to the branch (`git push origin feature/YourFeature`).
+- Open a pull request.
 
-Thank you for your contribution!
+Thank you for considering a contribution!
