@@ -148,6 +148,56 @@ export const stories = [
       { question: "Mass number = protons + :", options: ["Electrons", "Neutrons", "Protons", "Quarks"], answer: 1 },
       { question: "Valence electrons are found in the:", options: ["Nucleus", "Inner shells", "Outermost shell", "Proton layer"], answer: 2 }
     ]
+  },
+  {
+    id: 7,
+    title: "The DNA Blueprint and Genetics",
+    subject: "Biology",
+    readTime: "10 min",
+    story: "Every living thing carries a blueprint written in a molecule called DNA. Inside the nucleus of almost every cell, billions of base pairs are coiled into 46 chromosomes — your personal instruction manual. When cells divide, this code is copied with extraordinary precision, passing life's instructions to the next generation.",
+    concept: "DNA (Deoxyribonucleic Acid) is the molecule that carries the genetic information of all living organisms. It has a double-helix structure made of nucleotides — each with a sugar, phosphate, and one of four bases: Adenine (A), Thymine (T), Guanine (G), and Cytosine (C). A pairs with T, and G pairs with C.",
+    keyPoints: [
+      "DNA is a double helix made of two complementary strands",
+      "Four bases: Adenine (A), Thymine (T), Guanine (G), Cytosine (C)",
+      "Base pairing rules: A-T and G-C",
+      "Genes are segments of DNA that code for specific proteins",
+      "Humans have approximately 3 billion base pairs in their genome"
+    ],
+    questions: [
+      { q: "What is the structure of DNA?", a: "DNA has a double-helix structure made of two complementary strands wound around each other." },
+      { q: "What are the four bases in DNA and how do they pair?", a: "Adenine (A) pairs with Thymine (T), and Guanine (G) pairs with Cytosine (C)." },
+      { q: "What is a gene?", a: "A gene is a segment of DNA that contains the instructions for making a specific protein." }
+    ],
+    quiz: [
+      { question: "Which bases are complementary in DNA?", options: ["A-G and T-C", "A-T and G-C", "A-C and G-T", "A-A and T-T"], answer: 1 },
+      { question: "DNA stands for:", options: ["Deoxyribonucleic Acid", "Diribonucleic Acid", "Deoxyribose Nucleotide Arrangement", "Double Nucleic Acid"], answer: 0 },
+      { question: "How many chromosomes do human cells typically contain?", options: ["23", "46", "92", "48"], answer: 1 }
+    ]
+  },
+  {
+    id: 8,
+    title: "The Bridge and Probability",
+    subject: "Mathematics",
+    readTime: "9 min",
+    story: "An engineer designs a bridge and wants to know: what are the chances it will experience extreme wind on any given day? A weather analyst rolls two dice and tracks the sums. Whether it's dice, weather, or disease — probability is the language nature uses to describe uncertainty, and mathematicians have learned to read it fluently.",
+    concept: "Probability is a measure of how likely an event is to occur, expressed as a number between 0 (impossible) and 1 (certain). The probability of an event A is: P(A) = Number of favorable outcomes / Total number of outcomes. For independent events, P(A and B) = P(A) × P(B).",
+    keyPoints: [
+      "Probability ranges from 0 (impossible) to 1 (certain)",
+      "P(event) = Favorable outcomes / Total outcomes",
+      "Complementary rule: P(not A) = 1 − P(A)",
+      "Independent events: P(A and B) = P(A) × P(B)",
+      "Mutually exclusive events: P(A or B) = P(A) + P(B)"
+    ],
+    questions: [
+      { q: "What is the probability of rolling a 6 on a fair die?", a: "P(6) = 1/6 ≈ 0.167, since there is 1 favorable outcome out of 6 total." },
+      { q: "What does 'mutually exclusive' mean?", a: "Two events are mutually exclusive if they cannot both occur at the same time. For example, a coin cannot be both heads and tails." },
+      { q: "What is the probability of getting heads twice in a row?", a: "P(HH) = P(H) × P(H) = 0.5 × 0.5 = 0.25 (since flips are independent)." }
+    ],
+    quiz: [
+      { question: "A bag has 3 red and 7 blue balls. What is P(red)?", options: ["0.3", "0.7", "3/7", "0.5"], answer: 0 },
+      { question: "If P(A) = 0.4, what is P(not A)?", options: ["0.4", "0.6", "1.4", "0.04"], answer: 1 },
+      { question: "For two independent events A and B, P(A and B) = ?", options: ["P(A) + P(B)", "P(A) − P(B)", "P(A) × P(B)", "P(A) / P(B)"], answer: 2 }
+    ]
   }
 ];
 

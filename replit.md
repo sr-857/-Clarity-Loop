@@ -21,7 +21,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── clarity-loop/       # Clarity Loop educational web app (React + Vite)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -34,6 +35,45 @@ artifacts-monorepo/
 ├── tsconfig.json           # Root TS project references
 └── package.json            # Root package with hoisted devDeps
 ```
+
+## Clarity Loop (artifacts/clarity-loop)
+
+A fully functional educational web application. Stack: React + Vite, Wouter routing, Tailwind CSS, shadcn/ui, Recharts, Framer Motion.
+
+**All persistence via localStorage — no backend API calls.**
+
+### localStorage Keys
+- `cl_users` — registered user accounts
+- `cl_session` — current logged-in user
+- `cl_progress` — quiz scores and story completion per user
+- `cl_activity` — recent activity log entries (story opened, quiz attempted/completed)
+- `cl_last_story` — last opened story ID + title for "Resume" card
+- `cl_theme` — `'dark'` or `'light'` theme preference
+
+### Pages
+- `/` — Home page with hero, features, stats, CTA sections
+- `/auth` — Login / Sign up with demo quick-access buttons (Student Login / Teacher Login)
+- `/library` — Story library with subject filter pills + search bar (auth-guarded)
+- `/reader/:id` — Story reader with scroll progress, text selection tooltips (Simplify/Ask Doubt), per-question quiz feedback, exam mode (auth-guarded)
+- `/student-dashboard` — Activity log, resume last story, dynamic weak topics, quiz history with charts
+- `/teacher-dashboard` — Class stats, performance trend chart, story performance bar chart + detail table, student roster with detail modal
+
+### Key Files
+- `src/data/mock-data.ts` — 8 stories (Physics, Chemistry, Biology, Mathematics), mock student and teacher data
+- `src/hooks/use-auth.ts` — role-based auth hook (student/teacher)
+- `src/hooks/use-progress.ts` — quiz progress hook
+- `src/hooks/use-theme.ts` — dark/light mode toggle with localStorage persistence
+- `src/utils/storage.ts` — activity logging, last story helpers
+- `src/utils/logic.ts` — keyword-aware simplification, doubt response, accuracy computation, timeAgo
+- `src/components/chat/DoubtChat.tsx` — floating AI doubt chat widget; listens for `open-chat` custom events from Reader
+
+### Features
+- Role-based auth: student redirects to student dashboard, teacher to teacher dashboard
+- Dark/light mode toggle in Navbar (persists to localStorage)
+- Reader: scroll progress bar, text selection tooltip → Simplify popup or Ask Doubt (opens chat)
+- Quiz: immediate per-question feedback (lock on first click, green/red), submit when all answered
+- Student dashboard: dynamic weak topics from real quiz scores, activity log with timeAgo
+- Teacher dashboard: student detail modal on row click, story performance bar chart + completion table
 
 ## TypeScript & Composite Projects
 
