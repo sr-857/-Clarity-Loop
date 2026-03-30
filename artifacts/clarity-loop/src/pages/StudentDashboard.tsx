@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Target, Trophy, AlertTriangle, BookOpen, ChevronRight } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { mockStudentData, stories } from "@/data/mock-data";
 import { useAuth } from "@/hooks/use-auth";
